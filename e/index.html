@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>イベントに参加 | utsuru</title>
+  <meta name="description" content="utsuruのイベント招待ページ。TestFlightでベータ版を入手し、参加コードを入力してイベントに参加できます。">
+  <meta name="robots" content="noindex">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container">
+      <a class="brand" href="../index.html">utsuru<span class="dot">.</span></a>
+      <span class="beta-badge">BETA</span>
+    </div>
+  </header>
+
+  <main class="invite">
+    <div class="container">
+      <h1>イベントに招待されています</h1>
+      <p class="lead">utsuruは、撮った写真を現像の瞬間まで秘密にする<br>イベント用の使い捨てカメラアプリです。</p>
+
+      <div class="token-card" id="token-card">
+        <div class="token-label">あなたの参加コード</div>
+        <div class="token-value" id="token-value">--------</div>
+        <button class="copy-btn" id="copy-btn" type="button">コードをコピー</button>
+      </div>
+
+      <p class="error" id="token-error" hidden>参加コードが見つかりません。幹事から送られた招待リンク(QRコード)からもう一度開いてください。</p>
+
+      <div class="invite-steps">
+        <div class="invite-step">
+          <span class="step-num">1</span>
+          <div>
+            <h3>TestFlightでutsuruベータを入手</h3>
+            <p>App Storeから無料アプリ「TestFlight」を入れて、幹事から共有されたベータ招待リンクからutsuruをインストールします。</p>
+          </div>
+        </div>
+        <div class="invite-step">
+          <span class="step-num">2</span>
+          <div>
+            <h3>アプリでこのコードを入力</h3>
+            <p>utsuruを開いて「イベントに参加」から上の参加コードを入力すると、撮影に参加できます。コードはコピーしておくと便利です。</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <nav>
+        <a href="../index.html">ホーム</a>
+        <a href="../privacy.html">プライバシーポリシー</a>
+        <a href="../terms.html">利用規約</a>
+      </nav>
+      <p>&copy; 2026 utsuru</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var token = params.get("t") || "";
+      var card = document.getElementById("token-card");
+      var valueEl = document.getElementById("token-value");
+      var errorEl = document.getElementById("token-error");
+      var copyBtn = document.getElementById("copy-btn");
+
+      // 表示は安全のため textContent のみ使用(HTMLとして解釈させない)
+      if (!token || token.length > 128) {
+        card.hidden = true;
+        errorEl.hidden = false;
+        return;
+      }
+      valueEl.textContent = token;
+
+      copyBtn.addEventListener("click", function () {
+        function done() {
+          copyBtn.textContent = "コピーしました";
+          setTimeout(function () {
+            copyBtn.textContent = "コードをコピー";
+          }, 2000);
+        }
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(token).then(done, fallback);
+        } else {
+          fallback();
+        }
+        function fallback() {
+          var ta = document.createElement("textarea");
+          ta.value = token;
+          ta.setAttribute("readonly", "");
+          ta.style.position = "absolute";
+          ta.style.left = "-9999px";
+          document.body.appendChild(ta);
+          ta.select();
+          try {
+            document.execCommand("copy");
+            done();
+          } catch (e) {
+            // コピー不可の場合は手動コピーを促す
+            copyBtn.textContent = "長押しでコピーしてください";
+          }
+          document.body.removeChild(ta);
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

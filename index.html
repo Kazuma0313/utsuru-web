@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>utsuru | みんなで同じ瞬間に開ける、現像の儀式。</title>
+  <meta name="description" content="utsuruはイベントのための使い捨てカメラアプリ。撮った写真は現像まで誰にも見えない。幹事の合図でカウントダウン、全員のスマホで一斉開封する「ライブ開封の儀」を。">
+  <meta property="og:title" content="utsuru | みんなで同じ瞬間に開ける、現像の儀式。">
+  <meta property="og:description" content="QRで招待、枚数制限で撮影、幹事の合図で一斉現像。その夜いちばんの歓声を、最後に。">
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <header class="site-header">
+    <div class="container">
+      <span class="brand">utsuru<span class="dot">.</span></span>
+      <span class="beta-badge">BETA</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <span class="eyebrow">イベント用 使い捨てカメラアプリ</span>
+        <h1>みんなで同じ瞬間に開ける、<br><span class="accent">現像の儀式。</span></h1>
+        <p class="lead">撮った写真は、現像までお互いに見られない。会の締めに幹事がカウントダウン、全員のスマホでアルバムが一斉に開く——その夜いちばんの歓声は、最後にやってくる。</p>
+        <a id="cta-button" class="btn btn-primary" href="{{TESTFLIGHT_URL}}">ベータ版に参加する</a>
+        <p class="cta-note" id="cta-note">TestFlight(無料)でご招待します。iPhone対応・ゲストはアプリ不要。</p>
+      </div>
+    </section>
+
+    <section class="reveal-band">
+      <div class="container inner">
+        <h2 class="section-title">「ライブ開封の儀」とは</h2>
+        <div class="countdown-demo">3 . 2 . 1 .</div>
+        <p>翌朝ひとりで見るアルバムじゃない。全員が同じ場所、同じ瞬間にアルバムを開封する。「この瞬間、こう見えてたんだ」という驚きを、その場のどよめきごと体験に変えます。</p>
+      </div>
+    </section>
+
+    <section>
+      <div class="container">
+        <h2 class="section-title">使い方は3ステップ</h2>
+        <p class="section-sub">準備は幹事が3分で完了。ゲストに負担はかけません。</p>
+        <div class="steps">
+          <div class="step-card">
+            <span class="step-num">1</span>
+            <h3>QRで招待</h3>
+            <p>ゲストはQRコードを読み取るだけ。アプリのダウンロード不要(App Clip対応)。ニックネームを入れたらすぐ撮影に参加できます。</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">2</span>
+            <h3>枚数制限で撮影</h3>
+            <p>ひとりに配られるのは数枚の「フィルム」だけ。撮り直しなし、撮った写真は自分でも見返せない。だから1枚に気持ちがこもります。</p>
+          </div>
+          <div class="step-card">
+            <span class="step-num">3</span>
+            <h3>幹事の合図で一斉現像</h3>
+            <p>会の締めにカウントダウンを開始。全員のスマホでアルバムが同時に開く「ライブ開封の儀」。写真はフィルム風の風合いで現像されます。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="reveal-band">
+      <div class="container inner">
+        <h2 class="section-title">こんなイベントに</h2>
+        <p>結婚式の二次会・飲み会・同窓会・誕生日会・社内イベント・旅行。LINEアルバムの「画質が落ちる」「写真が集まらない」「届く頃には熱が冷めてる」を、まとめて解決します。</p>
+        <div style="margin-top: 36px;">
+          <a class="btn btn-primary" href="{{TESTFLIGHT_URL}}" id="cta-button-2">ベータ版に参加する</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <nav>
+        <a href="privacy.html">プライバシーポリシー</a>
+        <a href="terms.html">利用規約</a>
+        <a href="mailto:kazuma_honjo@monoya.com">お問い合わせ</a>
+      </nav>
+      <p>&copy; 2026 utsuru</p>
+    </div>
+  </footer>
+
+  <script>
+    // TestFlight URL 未確定(プレースホルダのまま)の間はCTAを「準備中」表示にする
+    (function () {
+      var marker = "{{" + "TESTFLIGHT_URL" + "}}";
+      ["cta-button", "cta-button-2"].forEach(function (id) {
+        var btn = document.getElementById(id);
+        if (btn && btn.getAttribute("href") === marker) {
+          btn.removeAttribute("href");
+          btn.classList.remove("btn-primary");
+          btn.classList.add("btn-disabled");
+          btn.textContent = "ベータ招待 準備中";
+        }
+      });
+      var note = document.getElementById("cta-note");
+      var cta = document.getElementById("cta-button");
+      if (note && cta && !cta.getAttribute("href")) {
+        note.textContent = "TestFlightでの招待リンクは準備中です。公開までお待ちください。";
+      }
+    })();
+  </script>
+</body>
+</html>
